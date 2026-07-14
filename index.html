@@ -1,0 +1,1339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daniel Nev's Workout &amp; Diet Plan</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💪</text></svg>">
+<style>
+  :root{
+    --page:#0d0d0d;
+    --surface:#1a1a19;
+    --surface2:#222221;
+    --ink:#ffffff;
+    --ink2:#c3c2b7;
+    --muted:#898781;
+    --grid:#2c2c2a;
+    --baseline:#383835;
+    --border:rgba(255,255,255,.10);
+    --blue:#3987e5;
+    --aqua:#199e70;
+    --yellow:#c98500;
+    --violet:#9085e9;
+    --red:#e66767;
+    --good:#0ca30c;
+    --warn:#fab219;
+    --serious:#ec835a;
+    --crit:#d03b3b;
+    --radius:14px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--page);
+    color:var(--ink);
+    font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
+    line-height:1.55;
+    font-size:15.5px;
+  }
+  /* ---------- header ---------- */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(13,13,13,.92);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--border);
+  }
+  .head-inner{
+    max-width:1120px;margin:0 auto;padding:14px 20px 0;
+  }
+  .brand{display:flex;align-items:center;gap:12px}
+  .logo{
+    width:40px;height:40px;border-radius:12px;flex:none;
+    background:linear-gradient(135deg,var(--blue),#1c5cab);
+    display:flex;align-items:center;justify-content:center;
+    font-weight:800;font-size:15px;letter-spacing:.5px;
+  }
+  .brand h1{font-size:19px;font-weight:750;letter-spacing:-.2px}
+  .brand p{font-size:12.5px;color:var(--muted);margin-top:-2px}
+  nav{display:flex;gap:4px;margin-top:12px;overflow-x:auto;padding-bottom:0;scrollbar-width:none}
+  nav::-webkit-scrollbar{display:none}
+  nav button{
+    appearance:none;border:none;background:none;color:var(--muted);
+    font:inherit;font-size:14px;font-weight:600;cursor:pointer;
+    padding:9px 14px 11px;border-bottom:2px solid transparent;white-space:nowrap;
+  }
+  nav button:hover{color:var(--ink2)}
+  nav button.active{color:var(--ink);border-bottom-color:var(--blue)}
+  /* ---------- layout ---------- */
+  main{max-width:1120px;margin:0 auto;padding:26px 20px 80px}
+  section.tab{display:none}
+  section.tab.active{display:block;animation:fadein .25s ease}
+  @keyframes fadein{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+  h2{font-size:22px;font-weight:750;letter-spacing:-.3px;margin-bottom:4px}
+  .sub{color:var(--muted);font-size:14px;margin-bottom:20px}
+  h3{font-size:16px;font-weight:700;margin-bottom:10px}
+  .card{
+    background:var(--surface);border:1px solid var(--border);
+    border-radius:var(--radius);padding:18px 20px;
+  }
+  .grid{display:grid;gap:14px}
+  .cols-2{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+  .cols-3{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+  .cols-4{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+  .mt{margin-top:14px}.mt2{margin-top:24px}
+  /* ---------- stat tiles ---------- */
+  .tile{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:14px 16px}
+  .tile .lbl{font-size:12.5px;color:var(--muted);font-weight:600}
+  .tile .val{font-size:26px;font-weight:650;margin-top:2px;letter-spacing:-.4px}
+  .tile .val small{font-size:14px;color:var(--ink2);font-weight:600}
+  .tile .delta{font-size:12.5px;font-weight:600;margin-top:2px;color:var(--ink2)}
+  .delta.up-good{color:var(--good)}
+  .delta.bad{color:var(--serious)}
+  .hero-num{font-size:52px;font-weight:750;letter-spacing:-1.5px;line-height:1.05}
+  .hero-num small{font-size:20px;font-weight:600;color:var(--ink2)}
+  /* ---------- badges / tags ---------- */
+  .tag{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;
+    padding:2px 9px;border-radius:99px;border:1px solid var(--border);color:var(--ink2)}
+  .tag .dot{width:8px;height:8px;border-radius:50%;flex:none}
+  .kcal-badge{display:inline-block;font-size:11.5px;font-weight:700;color:var(--ink2);
+    background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:2px 8px;margin-left:6px}
+  /* ---------- buttons & forms ---------- */
+  .btn{
+    appearance:none;border:1px solid var(--border);background:var(--surface2);color:var(--ink);
+    font:inherit;font-size:13.5px;font-weight:650;padding:8px 16px;border-radius:10px;cursor:pointer;
+  }
+  .btn:hover{border-color:rgba(255,255,255,.25)}
+  .btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+  .btn.primary:hover{background:#2a78d6}
+  .btn.danger{color:var(--red)}
+  .btn.sm{padding:4px 10px;font-size:12.5px;border-radius:8px}
+  input[type=number],input[type=date],select,textarea{
+    background:var(--page);border:1px solid var(--border);color:var(--ink);
+    font:inherit;font-size:14px;padding:8px 10px;border-radius:10px;width:100%;
+  }
+  input:focus,select:focus,textarea:focus{outline:2px solid var(--blue);outline-offset:-1px}
+  label.f{display:block;font-size:12.5px;font-weight:600;color:var(--muted);margin-bottom:4px}
+  .form-row{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}
+  .form-row>div{flex:1;min-width:120px}
+  /* ---------- checklist ---------- */
+  .check-item{display:flex;align-items:center;gap:10px;padding:9px 4px;border-bottom:1px solid var(--border);cursor:pointer;user-select:none}
+  .check-item:last-child{border-bottom:none}
+  .cbox{width:22px;height:22px;border-radius:7px;border:1.5px solid var(--baseline);flex:none;
+    display:flex;align-items:center;justify-content:center;font-size:13px;color:#fff;transition:.15s}
+  .check-item.done .cbox{background:var(--good);border-color:var(--good)}
+  .check-item .ct{font-weight:600;font-size:14px}
+  .check-item .cs{font-size:12px;color:var(--muted);margin-left:auto;text-align:right}
+  .check-item.done .ct{color:var(--ink2);text-decoration:line-through;text-decoration-color:rgba(255,255,255,.35)}
+  /* ---------- tables ---------- */
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th{color:var(--muted);font-size:12px;font-weight:700;text-align:left;padding:8px 10px;border-bottom:1px solid var(--baseline);text-transform:uppercase;letter-spacing:.4px}
+  td{padding:9px 10px;border-bottom:1px solid var(--grid);color:var(--ink2);vertical-align:top}
+  td:first-child,th:first-child{padding-left:2px}
+  td.num{font-variant-numeric:tabular-nums;color:var(--ink)}
+  .table-scroll{overflow-x:auto}
+  /* ---------- meal cards ---------- */
+  .meal{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px 18px}
+  .meal h4{font-size:15px;font-weight:700;display:flex;align-items:center;flex-wrap:wrap;gap:4px}
+  .meal .macros{font-size:12px;color:var(--muted);font-weight:600;margin:4px 0 10px}
+  .meal ul{list-style:none;font-size:13.5px;color:var(--ink2)}
+  .meal ul li{padding:3px 0 3px 16px;position:relative}
+  .meal ul li::before{content:"";position:absolute;left:2px;top:11px;width:5px;height:5px;border-radius:50%;background:var(--baseline)}
+  .meal ol{font-size:13.5px;color:var(--ink2);padding-left:20px;margin-top:8px}
+  .meal ol li{padding:2px 0}
+  .meal .note{font-size:12.5px;color:var(--muted);margin-top:10px;padding-top:10px;border-top:1px solid var(--grid)}
+  .meal-kind{font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--blue);margin-bottom:4px}
+  /* ---------- calendar ---------- */
+  .cal-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+  .cal-head h3{margin:0;font-size:18px}
+  .cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+  .cal-dow{font-size:11px;font-weight:700;color:var(--muted);text-align:center;text-transform:uppercase;letter-spacing:.5px;padding:4px 0}
+  .cal-cell{
+    min-height:78px;background:var(--surface);border:1px solid var(--border);border-radius:10px;
+    padding:6px 7px;cursor:pointer;position:relative;transition:border-color .12s;
+  }
+  .cal-cell:hover{border-color:rgba(255,255,255,.3)}
+  .cal-cell.blank{background:none;border-color:transparent;cursor:default}
+  .cal-cell.today{border-color:var(--blue)}
+  .cal-cell.selected{outline:2px solid var(--blue);outline-offset:-1px}
+  .cal-cell .d{font-size:12.5px;font-weight:700;color:var(--ink2)}
+  .cal-cell.today .d{color:var(--blue)}
+  .cal-cell .w-tag{display:block;font-size:10px;font-weight:800;margin-top:4px;padding:1px 5px;border-radius:5px;width:fit-content;color:#fff}
+  .cal-cell .marks{position:absolute;bottom:6px;left:7px;display:flex;gap:3px}
+  .cal-cell .marks span{width:7px;height:7px;border-radius:50%}
+  .legend-row{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--ink2);margin-top:12px}
+  .legend-row .li{display:flex;align-items:center;gap:6px}
+  .legend-row .sw{width:10px;height:10px;border-radius:3px}
+  .legend-row .dt{width:8px;height:8px;border-radius:50%}
+  /* ---------- chart ---------- */
+  .chart-card{padding:18px 20px 8px}
+  .chart-wrap{position:relative}
+  .chart-wrap svg{width:100%;height:auto;display:block}
+  .chart-legend{display:flex;flex-wrap:wrap;gap:16px;font-size:12.5px;color:var(--ink2);margin-bottom:8px}
+  .chart-legend .li{display:flex;align-items:center;gap:7px;font-weight:600}
+  .chart-legend .line-key{width:18px;height:2px;border-radius:2px}
+  .tooltip{
+    position:absolute;pointer-events:none;background:var(--surface2);border:1px solid var(--border);
+    border-radius:10px;padding:9px 12px;font-size:12.5px;box-shadow:0 6px 20px rgba(0,0,0,.5);
+    display:none;z-index:10;min-width:150px;
+  }
+  .tooltip .tt-date{color:var(--muted);font-weight:700;font-size:11.5px;margin-bottom:4px}
+  .tooltip .tt-row{display:flex;align-items:center;gap:7px;padding:1.5px 0}
+  .tooltip .tt-row .k{width:14px;height:2px;border-radius:2px;flex:none}
+  .tooltip .tt-row .v{font-weight:700;color:var(--ink)}
+  .tooltip .tt-row .n{color:var(--ink2);margin-left:auto;padding-left:10px;font-size:12px}
+  /* ---------- shopping list ---------- */
+  .shop-item{display:flex;align-items:center;gap:9px;padding:6px 2px;cursor:pointer;user-select:none;font-size:14px;color:var(--ink2)}
+  .shop-item .cbox{width:19px;height:19px;border-radius:6px;font-size:11px}
+  .shop-item.done{color:var(--muted);text-decoration:line-through;text-decoration-color:rgba(255,255,255,.3)}
+  .shop-item.done .cbox{background:var(--baseline);border-color:var(--baseline)}
+  /* ---------- guide ---------- */
+  .gcard{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px 20px}
+  .gcard h4{font-size:15px;font-weight:700;margin-bottom:6px}
+  .gcard p,.gcard li{font-size:13.5px;color:var(--ink2)}
+  .gcard ul{padding-left:18px;margin-top:6px}
+  .gcard li{padding:2px 0}
+  .gcard .emoji{font-size:20px;margin-bottom:6px;display:block}
+  .callout{border-left:3px solid var(--blue);background:var(--surface);border-radius:0 var(--radius) var(--radius) 0;
+    padding:14px 18px;font-size:14px;color:var(--ink2)}
+  .callout strong{color:var(--ink)}
+  .warn-text{color:var(--warn);font-weight:600}
+  .good-text{color:var(--good);font-weight:600}
+  /* ---------- misc ---------- */
+  .muted{color:var(--muted);font-size:13px}
+  .small{font-size:12.5px}
+  .divider{border:none;border-top:1px solid var(--grid);margin:16px 0}
+  .pill-row{display:flex;gap:8px;flex-wrap:wrap}
+  .day-editor{margin-top:14px;display:none}
+  .day-editor.open{display:block}
+  .hint{font-size:12.5px;color:var(--muted);margin-top:6px}
+  @media(max-width:640px){
+    .hero-num{font-size:40px}
+    .cal-cell{min-height:62px;padding:4px 5px}
+    .cal-cell .w-tag{font-size:9px;padding:1px 3px}
+    main{padding:20px 12px 60px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="head-inner">
+    <div class="brand">
+      <div class="logo">DN</div>
+      <div>
+        <h1>Daniel Nev's Workout &amp; Diet Plan</h1>
+        <p>118 kg → 97 kg &nbsp;·&nbsp; 30% → 15% body fat &nbsp;·&nbsp; air-fryer only, LIDL &amp; ALDI</p>
+      </div>
+    </div>
+    <nav id="nav">
+      <button data-tab="dashboard" class="active">Dashboard</button>
+      <button data-tab="diet">Diet Plan</button>
+      <button data-tab="calendar">Calendar</button>
+      <button data-tab="progress">Progress</button>
+      <button data-tab="guide">Guide</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<!-- ============================================================ DASHBOARD -->
+<section class="tab active" id="tab-dashboard">
+  <h2>Dashboard</h2>
+  <p class="sub" id="dash-date"></p>
+
+  <div class="grid cols-2">
+    <div class="card">
+      <div class="lbl" style="font-size:12.5px;color:var(--muted);font-weight:600">Current weight</div>
+      <div class="hero-num" id="hero-weight">118.0 <small>kg</small></div>
+      <div class="delta" id="hero-delta" style="font-size:13px;font-weight:600;margin-top:4px"></div>
+      <svg id="spark" viewBox="0 0 220 44" style="width:100%;max-width:260px;height:44px;margin-top:10px" aria-hidden="true"></svg>
+    </div>
+    <div class="grid" style="grid-template-columns:1fr 1fr;gap:14px">
+      <div class="tile">
+        <div class="lbl">Est. body fat</div>
+        <div class="val" id="tile-bf">30.0<small>%</small></div>
+        <div class="delta">goal 15%</div>
+      </div>
+      <div class="tile">
+        <div class="lbl">Left to goal</div>
+        <div class="val" id="tile-left">21.0<small> kg</small></div>
+        <div class="delta">goal 97 kg</div>
+      </div>
+      <div class="tile">
+        <div class="lbl">Week</div>
+        <div class="val" id="tile-week">1</div>
+        <div class="delta" id="tile-week-sub">of ~28</div>
+      </div>
+      <div class="tile">
+        <div class="lbl">Projected finish</div>
+        <div class="val" id="tile-eta" style="font-size:20px">—</div>
+        <div class="delta">at 0.75 kg/week</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid cols-2 mt">
+    <div class="card">
+      <h3>Today's checklist</h3>
+      <div id="today-workout-hint" class="muted" style="margin-bottom:8px"></div>
+      <div id="today-checklist"></div>
+      <div class="hint">Ticks save automatically into the calendar.</div>
+    </div>
+    <div>
+      <div class="card">
+        <h3>Daily targets <span class="muted small" id="cal-note"></span></h3>
+        <div class="grid" style="grid-template-columns:1fr 1fr;gap:10px;margin-top:4px">
+          <div class="tile" style="padding:10px 14px">
+            <div class="lbl">Calories</div>
+            <div class="val" id="target-kcal" style="font-size:22px">2,500</div>
+          </div>
+          <div class="tile" style="padding:10px 14px">
+            <div class="lbl">Protein</div>
+            <div class="val" style="font-size:22px">195<small> g</small></div>
+          </div>
+          <div class="tile" style="padding:10px 14px">
+            <div class="lbl">Creatine</div>
+            <div class="val" style="font-size:22px">5<small> g</small></div>
+          </div>
+          <div class="tile" style="padding:10px 14px">
+            <div class="lbl">Water</div>
+            <div class="val" style="font-size:22px">3–4<small> L</small></div>
+          </div>
+          <div class="tile" style="padding:10px 14px">
+            <div class="lbl">Steps</div>
+            <div class="val" style="font-size:22px">8k+</div>
+          </div>
+          <div class="tile" style="padding:10px 14px">
+            <div class="lbl">Sleep</div>
+            <div class="val" style="font-size:22px">7–9<small> h</small></div>
+          </div>
+        </div>
+      </div>
+      <div class="card mt">
+        <h3>This week</h3>
+        <div style="display:flex;gap:26px;flex-wrap:wrap">
+          <div><div class="muted small">Workouts</div><div style="font-size:22px;font-weight:700" id="wk-workouts">0 / 4</div></div>
+          <div><div class="muted small">Creatine days</div><div style="font-size:22px;font-weight:700" id="wk-creatine">0 / 7</div></div>
+          <div><div class="muted small">Creatine streak</div><div style="font-size:22px;font-weight:700" id="wk-streak">0 🔥</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout mt2" id="dash-insight"></div>
+</section>
+
+<!-- ============================================================ DIET PLAN -->
+<section class="tab" id="tab-diet">
+  <h2>Diet Plan</h2>
+  <p class="sub">Everything below is air-fryer only, zero cooking experience needed, and every lunch survives a lunchbox. All of it is on the shelves at LIDL or ALDI.</p>
+
+  <div class="callout" style="margin-bottom:20px">
+    <strong>How this works:</strong> your body burns roughly 3,200–3,400 kcal a day at your size and activity. Eating ~2,500 kcal creates a deficit that burns about 0.75 kg of fat per week — around 21 kg over 7–9 months. High protein (~195 g/day) plus your 4 gym sessions tells your body to keep the muscle and burn the fat. <strong>All meat weights below are raw weights.</strong>
+  </div>
+
+  <h3>The daily template — pick one from each row, hit ~2,400–2,550 kcal &amp; ~190–200 g protein</h3>
+
+  <div class="grid cols-2 mt">
+    <div class="meal">
+      <div class="meal-kind">Breakfast · no cooking, 5 min the night before</div>
+      <h4>Overnight Protein Oats <span class="kcal-badge">≈560 kcal · 40 g protein</span></h4>
+      <div class="macros">≈74 g carbs · 9 g fat</div>
+      <ul>
+        <li>70 g oats (LIDL/ALDI 1 kg bag)</li>
+        <li>250 g plain skyr or high-protein yogurt (Milbona @ LIDL / Brooklea @ ALDI)</li>
+        <li>150 ml semi-skimmed milk</li>
+        <li>100 g frozen berries + 1 tsp honey</li>
+      </ul>
+      <ol>
+        <li>Put everything in a tub, stir 10 seconds, lid on, fridge overnight.</li>
+        <li>Grab it on the way out. Eat cold — it's meant to be cold.</li>
+      </ol>
+      <div class="note">Backup breakfast: 4 air-fryer boiled eggs (see cheat sheet) + 2 slices wholemeal toast + an apple ≈ 520 kcal · 30 g protein.</div>
+    </div>
+
+    <div class="meal">
+      <div class="meal-kind">Snacks · spread through the day, ~550 kcal total</div>
+      <h4>The Snack Stack <span class="kcal-badge">≈550 kcal · 55 g protein</span></h4>
+      <ul>
+        <li>300 g skyr + 1 banana — 295 kcal · 33 g protein</li>
+        <li>1 high-protein pudding or shake (both stores' own brand) — ~180 kcal · 20–25 g protein</li>
+        <li>1 apple or 20 g almonds — ~100 kcal</li>
+      </ul>
+      <div class="note">On gym days add one extra carb (banana, bread roll, or 2 rice cakes + peanut butter). On rest days drop one snack. That's the only adjusting you ever do.</div>
+    </div>
+  </div>
+
+  <h3 class="mt2">Lunchbox lunches — batch-cook on Sunday &amp; Wednesday</h3>
+  <div class="grid cols-3 mt">
+    <div class="meal">
+      <div class="meal-kind">Lunch A</div>
+      <h4>Chicken &amp; Wedges Box <span class="kcal-badge">≈620 kcal · 55 g protein</span></h4>
+      <ul>
+        <li>220 g chicken breast, paprika + garlic granules + salt</li>
+        <li>300 g potatoes cut into wedges, ½ tbsp oil</li>
+        <li>150 g frozen mixed veg</li>
+        <li>15 g light mayo or salsa sachet</li>
+      </ul>
+      <ol>
+        <li>Wedges: 200°C, 22–25 min, shake twice.</li>
+        <li>Chicken: 180°C, 18–20 min, flip halfway. Cut the thickest bit — zero pink allowed.</li>
+        <li>Veg: 180°C, 10 min. Box it all up.</li>
+      </ol>
+      <div class="note">Good cold or reheated in the work microwave.</div>
+    </div>
+    <div class="meal">
+      <div class="meal-kind">Lunch B</div>
+      <h4>Fajita Wrap Box <span class="kcal-badge">≈670 kcal · 60 g protein</span></h4>
+      <ul>
+        <li>200 g chicken breast, sliced, fajita seasoning</li>
+        <li>½ pepper + ½ onion, sliced</li>
+        <li>2 wholemeal wraps</li>
+        <li>30 g grated light cheese + salsa</li>
+      </ul>
+      <ol>
+        <li>Chicken strips + pepper + onion + seasoning in the basket: 190°C, 12–14 min, shake once.</li>
+        <li>Box the filling; wrap it up fresh at work so it doesn't go soggy.</li>
+      </ol>
+      <div class="note">Eats great cold — this is the "no microwave at work" option.</div>
+    </div>
+    <div class="meal">
+      <div class="meal-kind">Lunch C</div>
+      <h4>Salmon &amp; Sweet Potato Box <span class="kcal-badge">≈650 kcal · 40 g protein</span></h4>
+      <ul>
+        <li>1 salmon fillet (~130 g, frozen fillets are cheapest)</li>
+        <li>300 g sweet potato, cubed, ½ tbsp oil</li>
+        <li>150 g frozen broccoli</li>
+        <li>2 air-fryer boiled eggs</li>
+        <li>Sweet chilli sauce, 1 tbsp</li>
+      </ul>
+      <ol>
+        <li>Sweet potato: 190°C, 18–20 min.</li>
+        <li>Salmon: 180°C, 10–12 min. Broccoli: 180°C, 10 min.</li>
+      </ol>
+      <div class="note">Salmon keeps 2 days in the fridge — eat this one first after prep day.</div>
+    </div>
+  </div>
+
+  <h3 class="mt2">Dinners — cook fresh, ~5 min hands-on, air fryer does the rest</h3>
+  <div class="grid cols-4 mt">
+    <div class="meal">
+      <div class="meal-kind">Dinner 1</div>
+      <h4>Chicken Thighs &amp; Baked Potato <span class="kcal-badge">≈610 kcal · 48 g protein</span></h4>
+      <ul>
+        <li>250 g boneless skinless chicken thighs</li>
+        <li>1 big baking potato (~300 g), forked all over</li>
+        <li>Frozen broccoli + hot sauce or light mayo</li>
+      </ul>
+      <div class="note">Potato in first (200°C, 40–45 min), thighs join for the last 18–20 min at the same temp.</div>
+    </div>
+    <div class="meal">
+      <div class="meal-kind">Dinner 2</div>
+      <h4>Salmon &amp; Wedges <span class="kcal-badge">≈610 kcal · 30 g protein</span></h4>
+      <ul>
+        <li>1 salmon fillet</li>
+        <li>300 g potato wedges, ½ tbsp oil</li>
+        <li>Frozen green beans, lemon juice</li>
+      </ul>
+      <div class="note">Wedges 200°C 22 min, then salmon in 180°C 10–12 min. Have a skyr after — this one's lower protein.</div>
+    </div>
+    <div class="meal">
+      <div class="meal-kind">Dinner 3</div>
+      <h4>Turkey Steaks &amp; Sweet Potato <span class="kcal-badge">≈570 kcal · 58 g protein</span></h4>
+      <ul>
+        <li>250 g turkey breast steaks</li>
+        <li>300 g sweet potato cubes</li>
+        <li>Frozen mixed veg</li>
+      </ul>
+      <div class="note">Turkey: 180°C, 12–14 min. Leanest meat in the shop — huge protein for the calories.</div>
+    </div>
+    <div class="meal">
+      <div class="meal-kind">Dinner 4</div>
+      <h4>Fakeaway Kebab Wraps <span class="kcal-badge">≈670 kcal · 55 g protein</span></h4>
+      <ul>
+        <li>250 g chicken thighs, paprika + cumin + garlic</li>
+        <li>2 wholemeal wraps, shredded lettuce, tomato</li>
+        <li>Sauce: 50 g skyr + garlic granules + squeeze of lemon</li>
+      </ul>
+      <div class="note">Thighs 180°C 18–20 min, slice, load the wraps. Saturday-night kebab, quarter of the calories.</div>
+    </div>
+  </div>
+
+  <h3 class="mt2">Your week at a glance</h3>
+  <div class="card table-scroll mt">
+    <table>
+      <thead><tr><th>Day</th><th>Training</th><th>Breakfast</th><th>Lunch (boxed)</th><th>Dinner</th><th>Snacks</th></tr></thead>
+      <tbody>
+        <tr><td class="num">Mon</td><td><span class="tag"><span class="dot" style="background:var(--blue)"></span>Back + Triceps</span></td><td>Overnight oats</td><td>Lunch A</td><td>Dinner 1</td><td>Stack + extra carb</td></tr>
+        <tr><td class="num">Tue</td><td><span class="tag"><span class="dot" style="background:var(--aqua)"></span>Chest Sho Bi</span></td><td>Overnight oats</td><td>Lunch C</td><td>Dinner 3</td><td>Stack + extra carb</td></tr>
+        <tr><td class="num">Wed</td><td><span class="tag"><span class="dot" style="background:var(--baseline)"></span>Rest</span></td><td>Overnight oats</td><td>Lunch A</td><td>Dinner 2 <span class="muted">(+ mini prep)</span></td><td>Stack, drop one</td></tr>
+        <tr><td class="num">Thu</td><td><span class="tag"><span class="dot" style="background:var(--yellow)"></span>Legs</span></td><td>Overnight oats</td><td>Lunch B</td><td>Dinner 1</td><td>Stack + extra carb</td></tr>
+        <tr><td class="num">Fri</td><td><span class="tag"><span class="dot" style="background:var(--aqua)"></span>Chest Sho Bi</span></td><td>Overnight oats</td><td>Lunch B</td><td>Dinner 3</td><td>Stack + extra carb</td></tr>
+        <tr><td class="num">Sat</td><td><span class="tag"><span class="dot" style="background:var(--baseline)"></span>Rest</span></td><td>Eggs on toast</td><td>Leftovers / eggs + wrap</td><td>Dinner 4 (kebab night)</td><td>Stack, drop one</td></tr>
+        <tr><td class="num">Sun</td><td><span class="tag"><span class="dot" style="background:var(--baseline)"></span>Rest</span></td><td>Eggs on toast</td><td>Light — skyr, fruit</td><td>Dinner 2 <span class="muted">(+ main prep)</span></td><td>Stack, drop one</td></tr>
+      </tbody>
+    </table>
+    <p class="muted small" style="margin-top:10px">Train on whichever days suit you — just keep 4 sessions and put Legs between the two Chest/Shoulders/Biceps days. Log the real days in the Calendar tab.</p>
+  </div>
+
+  <div class="grid cols-2 mt2">
+    <div class="card">
+      <h3>Prep day — Sunday, ~50 minutes</h3>
+      <ol style="font-size:14px;color:var(--ink2);padding-left:20px">
+        <li style="padding:3px 0"><strong style="color:var(--ink)">0:00</strong> — Cut 900 g potatoes into wedges, toss with 1 tbsp oil + paprika. Air fryer: 200°C, 25 min, shake twice.</li>
+        <li style="padding:3px 0"><strong style="color:var(--ink)">0:05</strong> — While it runs: season 3 × 220 g chicken breasts. Mix 3 overnight-oats tubs for Mon–Wed.</li>
+        <li style="padding:3px 0"><strong style="color:var(--ink)">0:25</strong> — Wedges out. Chicken in: 180°C, 18–20 min, flip at 10.</li>
+        <li style="padding:3px 0"><strong style="color:var(--ink)">0:45</strong> — Frozen veg in: 180°C, 10 min. Meanwhile slice the rested chicken.</li>
+        <li style="padding:3px 0"><strong style="color:var(--ink)">0:55</strong> — Fill 3 lunchboxes. Fridge. Done — Mon/Tue/Wed lunches sorted.</li>
+      </ol>
+      <p class="muted small" style="margin-top:8px"><strong>Wednesday evening (~40 min):</strong> repeat a smaller round for Thu + Fri (Lunch B filling). Golden rule: cooked chicken lives max 3 days in the fridge — that's why we prep twice, not once.</p>
+    </div>
+    <div class="card">
+      <h3>Air fryer cheat sheet</h3>
+      <div class="table-scroll">
+        <table>
+          <thead><tr><th>Food</th><th>Temp</th><th>Time</th><th>Done when</th></tr></thead>
+          <tbody>
+            <tr><td>Chicken breast</td><td class="num">180°C</td><td class="num">18–20 min</td><td>White right through, no pink</td></tr>
+            <tr><td>Chicken thighs</td><td class="num">180°C</td><td class="num">18–20 min</td><td>Juices run clear</td></tr>
+            <tr><td>Turkey steaks</td><td class="num">180°C</td><td class="num">12–14 min</td><td>White right through</td></tr>
+            <tr><td>Salmon fillet</td><td class="num">180°C</td><td class="num">10–12 min</td><td>Flakes with a fork</td></tr>
+            <tr><td>Eggs (in shell)</td><td class="num">140°C</td><td class="num">14 min</td><td>Then 5 min in cold water</td></tr>
+            <tr><td>Potato wedges</td><td class="num">200°C</td><td class="num">22–25 min</td><td>Golden, shake twice</td></tr>
+            <tr><td>Baked potato</td><td class="num">200°C</td><td class="num">40–45 min</td><td>Knife slides in easily</td></tr>
+            <tr><td>Sweet potato cubes</td><td class="num">190°C</td><td class="num">18–20 min</td><td>Soft inside</td></tr>
+            <tr><td>Frozen veg</td><td class="num">180°C</td><td class="num">10–12 min</td><td>Hot through</td></tr>
+            <tr><td>Peppers &amp; onions</td><td class="num">190°C</td><td class="num">10–12 min</td><td>Soft with charred edges</td></tr>
+            <tr><td>Toast / wraps</td><td class="num">200°C</td><td class="num">3–4 min</td><td>Golden</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="muted small" style="margin-top:10px">Beginner rules: preheat 3 min · don't pile food more than one layer deep · buy a £5 meat thermometer, chicken is done at 75°C in the middle · wash hands + board after raw chicken.</p>
+    </div>
+  </div>
+
+  <h3 class="mt2">Weekly shopping list — LIDL / ALDI <button class="btn sm" id="shop-reset" style="margin-left:10px">Untick all</button></h3>
+  <p class="muted small" style="margin-bottom:10px">Tick items off as you shop — it remembers between visits. Roughly one basket, ~€45–55 / £40–50 a week.</p>
+  <div class="grid cols-3 mt" id="shop-list"></div>
+</section>
+
+<!-- ============================================================ CALENDAR -->
+<section class="tab" id="tab-calendar">
+  <h2>Calendar</h2>
+  <p class="sub">Tap a day to log your workout, creatine and diet. Suggested split: Mon Back+Tri · Tue Chest/Sho/Bi · Thu Legs · Fri Chest/Sho/Bi.</p>
+
+  <div class="card">
+    <div class="cal-head">
+      <button class="btn sm" id="cal-prev">← Prev</button>
+      <h3 id="cal-title">July 2026</h3>
+      <button class="btn sm" id="cal-next">Next →</button>
+    </div>
+    <div class="cal-grid" id="cal-dows"></div>
+    <div class="cal-grid" id="cal-grid" style="margin-top:6px"></div>
+    <div class="legend-row">
+      <span class="li"><span class="sw" style="background:var(--blue)"></span>Back + Triceps</span>
+      <span class="li"><span class="sw" style="background:var(--aqua)"></span>Chest Sho Bi</span>
+      <span class="li"><span class="sw" style="background:var(--yellow)"></span>Legs</span>
+      <span class="li"><span class="sw" style="background:var(--violet)"></span>Cardio / other</span>
+      <span class="li"><span class="dt" style="background:var(--good)"></span>Creatine</span>
+      <span class="li"><span class="dt" style="background:var(--blue)"></span>Diet on track</span>
+    </div>
+  </div>
+
+  <div class="card day-editor" id="day-editor">
+    <h3 id="editor-title">Edit day</h3>
+    <div class="form-row" style="margin-top:8px">
+      <div style="flex:2;min-width:200px">
+        <label class="f">Workout</label>
+        <select id="ed-workout">
+          <option value="">— nothing logged —</option>
+          <option value="bt">Back + Triceps</option>
+          <option value="csb">Chest · Shoulders · Biceps</option>
+          <option value="legs">Legs</option>
+          <option value="cardio">Cardio / other</option>
+          <option value="rest">Rest day (planned)</option>
+        </select>
+        <div class="hint" id="ed-suggest"></div>
+      </div>
+      <div style="flex:3;min-width:220px">
+        <label class="f">Habits</label>
+        <div class="pill-row">
+          <button class="btn sm" id="ed-creatine">Creatine 5 g</button>
+          <button class="btn sm" id="ed-diet">Diet on track</button>
+          <button class="btn sm" id="ed-steps">8k+ steps</button>
+        </div>
+      </div>
+    </div>
+    <div class="mt">
+      <label class="f">Notes (PBs, how you felt, slip-ups — honesty wins)</label>
+      <textarea id="ed-notes" rows="2" placeholder="e.g. Bench 80kg x8 PB. Skipped snack 3, wasn't hungry."></textarea>
+    </div>
+    <div class="pill-row mt">
+      <button class="btn primary" id="ed-save">Save day</button>
+      <button class="btn" id="ed-close">Close</button>
+    </div>
+  </div>
+
+  <div class="grid cols-3 mt">
+    <div class="tile"><div class="lbl">Workouts this month</div><div class="val" id="m-workouts">0</div></div>
+    <div class="tile"><div class="lbl">Creatine days this month</div><div class="val" id="m-creatine">0</div></div>
+    <div class="tile"><div class="lbl">Diet-on-track days</div><div class="val" id="m-diet">0</div></div>
+  </div>
+</section>
+
+<!-- ============================================================ PROGRESS -->
+<section class="tab" id="tab-progress">
+  <h2>Progress</h2>
+  <p class="sub">Weigh in once a week — same day, same time, after the toilet, before breakfast. Friday morning is ideal.</p>
+
+  <div class="card">
+    <h3>Add weigh-in</h3>
+    <div class="form-row">
+      <div><label class="f">Date</label><input type="date" id="in-date"></div>
+      <div><label class="f">Weight (kg)</label><input type="number" id="in-weight" step="0.1" min="80" max="200" placeholder="117.2"></div>
+      <div><label class="f">Waist at navel (cm, optional)</label><input type="number" id="in-waist" step="0.5" min="60" max="200" placeholder="112"></div>
+      <div style="flex:0"><button class="btn primary" id="in-add">Add</button></div>
+    </div>
+    <div class="hint" id="in-msg"></div>
+  </div>
+
+  <div class="grid cols-4 mt">
+    <div class="tile"><div class="lbl">Total lost</div><div class="val" id="p-lost">0.0<small> kg</small></div><div class="delta" id="p-lost-sub">from 118.0 kg</div></div>
+    <div class="tile"><div class="lbl">Avg rate (last 4 wks)</div><div class="val" id="p-rate">—</div><div class="delta" id="p-rate-sub">target 0.5–1.0 kg/wk</div></div>
+    <div class="tile"><div class="lbl">Est. body fat</div><div class="val" id="p-bf">30.0<small>%</small></div><div class="delta">assumes muscle kept</div></div>
+    <div class="tile"><div class="lbl">vs plan</div><div class="val" id="p-vsplan" style="font-size:20px">on plan</div><div class="delta" id="p-vsplan-sub"></div></div>
+  </div>
+
+  <div class="card chart-card mt">
+    <h3>Weight — actual vs the plan</h3>
+    <div class="chart-legend">
+      <span class="li"><span class="line-key" style="background:var(--blue)"></span>Your weight</span>
+      <span class="li"><span class="line-key" style="background:var(--aqua)"></span>Planned path (−0.75 kg/wk)</span>
+      <span class="li"><span class="line-key" style="background:var(--muted);height:1px"></span>Goal 97 kg</span>
+    </div>
+    <div class="chart-wrap" id="chart-wrap">
+      <svg id="chart" viewBox="0 0 920 380" role="img" aria-label="Line chart of body weight over time against the planned weight-loss path toward a 97 kilogram goal"></svg>
+      <div class="tooltip" id="chart-tt"></div>
+    </div>
+  </div>
+
+  <div class="card mt">
+    <h3>Weigh-in history</h3>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Date</th><th>Weight</th><th>Change</th><th>Est. BF</th><th>vs plan</th><th>Waist</th><th></th></tr></thead>
+        <tbody id="p-table"></tbody>
+      </table>
+    </div>
+    <div class="pill-row mt">
+      <button class="btn" id="btn-export">Export backup</button>
+      <button class="btn" id="btn-import">Import backup</button>
+      <input type="file" id="import-file" accept=".json" style="display:none">
+      <button class="btn danger" id="btn-reset" style="margin-left:auto">Reset all data</button>
+    </div>
+    <div class="hint">Your data lives only in this browser. Export a backup now and then — especially before clearing browser data.</div>
+  </div>
+</section>
+
+<!-- ============================================================ GUIDE -->
+<section class="tab" id="tab-guide">
+  <h2>Guide</h2>
+  <p class="sub">Everything you actually need to know, no bro-science.</p>
+
+  <div class="grid cols-3">
+    <div class="gcard">
+      <span class="emoji">💊</span>
+      <h4>Creatine, done right</h4>
+      <ul>
+        <li><strong style="color:var(--ink)">5 g every single day</strong> — training days AND rest days. Timing doesn't matter; consistency does.</li>
+        <li>Stir it into your morning skyr or a glass of water. No loading phase needed.</li>
+        <li>Drink an extra glass of water with it.</li>
+        <li><span class="warn-text">Heads up:</span> the first 2–3 weeks you may gain 1–2 kg of water inside the muscle. That is not fat — do not panic when the scale blips up.</li>
+      </ul>
+    </div>
+    <div class="gcard">
+      <span class="emoji">⚖️</span>
+      <h4>The scale lies daily</h4>
+      <ul>
+        <li>Day-to-day weight swings 1–2 kg from water, salt, carbs and toilet timing.</li>
+        <li>Only the <strong style="color:var(--ink)">weekly trend</strong> matters. Weigh once a week, same conditions.</li>
+        <li>Expect "whooshes": flat for 10 days, then 1.5 kg drops overnight. Normal.</li>
+        <li>Take waist measurements and monthly progress photos — they often move when the scale doesn't.</li>
+      </ul>
+    </div>
+    <div class="gcard">
+      <span class="emoji">🥩</span>
+      <h4>Protein first, always</h4>
+      <ul>
+        <li>~195 g/day keeps your muscle while the fat goes. Muscle is what makes 15% look athletic instead of just "smaller".</li>
+        <li>Every meal in the plan has 30 g+. If you're ever improvising: pick the protein first, build around it.</li>
+        <li>Hungry? Skyr, eggs, or a protein pudding — never crisps. Protein is the most filling macro.</li>
+      </ul>
+    </div>
+    <div class="gcard">
+      <span class="emoji">🚶</span>
+      <h4>Steps are secret cardio</h4>
+      <ul>
+        <li>8,000+ steps daily burns roughly as much as an extra gym session — without any recovery cost.</li>
+        <li>Walk 10–15 min at lunch, park further away, take stairs. It all counts.</li>
+        <li>Stuck at a plateau? Steps go to 10–12k before calories go down.</li>
+      </ul>
+    </div>
+    <div class="gcard">
+      <span class="emoji">🍺</span>
+      <h4>Liquid calories are the trap</h4>
+      <ul>
+        <li>5 pints ≈ 1,100 kcal — 1.5 days of your deficit gone in one night.</li>
+        <li>Swap to: water, zero-sugar drinks, black coffee, tea. Juice and lattes count as calories.</li>
+        <li>Drinking anyway? Pick spirits + diet mixers, set a 3-drink cap, and eat your normal meals that day.</li>
+      </ul>
+    </div>
+    <div class="gcard">
+      <span class="emoji">😴</span>
+      <h4>Sleep is a fat-loss drug</h4>
+      <ul>
+        <li>Under 6 hours of sleep makes you hungrier (ghrelin up), weaker in the gym, and likelier to snack.</li>
+        <li>Studies show poor sleep shifts weight loss from fat toward muscle. Protect 7–9 hours.</li>
+        <li>Simple fix: caffeine cutoff at 2pm, phone out of reach at 11pm.</li>
+      </ul>
+    </div>
+    <div class="gcard">
+      <span class="emoji">📅</span>
+      <h4>Weekends decide everything</h4>
+      <ul>
+        <li>The classic fail: perfect Mon–Fri, then 5,000 kcal Saturdays. That erases the whole week.</li>
+        <li>Weekends keep the same skeleton: protein breakfast, one proper meal out is fine — skip the starter, pick the protein main.</li>
+        <li>Kebab-night dinner (Dinner 4) exists exactly so Saturday doesn't feel like a diet.</li>
+      </ul>
+    </div>
+    <div class="gcard">
+      <span class="emoji">🏋️</span>
+      <h4>Training while cutting</h4>
+      <ul>
+        <li>Your job in the gym is to <strong style="color:var(--ink)">keep lifting the same or more</strong> — that's the signal to hold muscle.</li>
+        <li>Log your lifts. Aim to add a rep or 2.5 kg somewhere each week (6–12 rep range).</li>
+        <li>Never skip Legs — it's your biggest calorie burner and half your body.</li>
+        <li>Optional turbo: 10–15 min incline treadmill walk after each session.</li>
+      </ul>
+    </div>
+    <div class="gcard">
+      <span class="emoji">🧊</span>
+      <h4>Plateau protocol</h4>
+      <ul>
+        <li>Scale frozen for <strong style="color:var(--ink)">2 weeks straight</strong>? Run this in order:</li>
+        <li>1. Check honesty — weigh/track everything for 3 days (oils, sauces, bites count).</li>
+        <li>2. Steps up to 10–12k for a week.</li>
+        <li>3. Still stuck? Drop 100–150 kcal (one snack). Never crash lower than 2,000.</li>
+        <li>4. Every 6–8 weeks, take one week at ~2,900 kcal (maintenance). It resets hunger and the diet feels easy again.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3 class="mt2">Calories step down as you shrink</h3>
+  <div class="card table-scroll mt">
+    <table>
+      <thead><tr><th>When you weigh</th><th>Daily calories</th><th>How</th></tr></thead>
+      <tbody>
+        <tr><td class="num">118 – 113 kg</td><td class="num">2,500</td><td>The plan exactly as written</td></tr>
+        <tr><td class="num">113 – 107 kg</td><td class="num">2,400</td><td>Drop the extra gym-day carb snack</td></tr>
+        <tr><td class="num">107 – 102 kg</td><td class="num">2,300</td><td>Oats down to 60 g, wedges down to 250 g</td></tr>
+        <tr><td class="num">102 – 97 kg</td><td class="num">2,200</td><td>Drop one snack; protein stays at 195 g</td></tr>
+      </tbody>
+    </table>
+    <p class="muted small" style="margin-top:10px">Why: a lighter body burns fewer calories, so the deficit shrinks unless you adjust. The dashboard updates your calorie target automatically from your latest weigh-in.</p>
+  </div>
+
+  <h3 class="mt2">What to expect on the way down</h3>
+  <div class="card table-scroll mt">
+    <table>
+      <thead><tr><th>Weight</th><th>Est. body fat</th><th>Roughly when</th><th>What changes</th></tr></thead>
+      <tbody>
+        <tr><td class="num">118 kg</td><td class="num">30%</td><td>Now</td><td>Day one. The hardest rep is showing up.</td></tr>
+        <tr><td class="num">113 kg</td><td class="num">~27%</td><td>Week 6–8</td><td>Face slims first, clothes loosen, sleep improves</td></tr>
+        <tr><td class="num">108 kg</td><td class="num">~24%</td><td>Week 12–15</td><td>Drop a shirt size, gym lifts feel crisper, people notice</td></tr>
+        <tr><td class="num">103 kg</td><td class="num">~20%</td><td>Week 18–22</td><td>Shoulders and arms visibly leaner, new trousers needed</td></tr>
+        <tr><td class="num">97 kg</td><td class="num">15%</td><td>Week 28–36</td><td>Visible upper abs, defined chest and arms. Done. 💪</td></tr>
+      </tbody>
+    </table>
+    <p class="muted small" style="margin-top:10px">Body-fat estimates assume you keep your ~82.6 kg of lean mass — which is the whole point of the protein target and the 4 sessions a week.</p>
+  </div>
+</section>
+
+</main>
+
+<script>
+"use strict";
+/* ============================== constants ============================== */
+const GOAL = 97, LEAN = 82.6, RATE = 0.75, START_W = 118;
+const LS_E = "dnp_entries", LS_D = "dnp_days", LS_S = "dnp_shop";
+const WORKOUTS = {
+  bt:    { label:"B+T",  full:"Back + Triceps",             color:"var(--blue)"   },
+  csb:   { label:"CSB",  full:"Chest · Shoulders · Biceps", color:"var(--aqua)"   },
+  legs:  { label:"LEGS", full:"Legs",                       color:"var(--yellow)" },
+  cardio:{ label:"CARD", full:"Cardio / other",             color:"var(--violet)" },
+  rest:  { label:"REST", full:"Rest day",                   color:"var(--baseline)"}
+};
+const SUGGEST = {1:"bt", 2:"csb", 4:"legs", 5:"csb"}; // Mon=1..Sun=0
+const SHOP = [
+  {h:"Protein", items:["Chicken breast fillets ~2 kg","Chicken thigh fillets 500 g","Turkey breast steaks 500 g","Salmon fillets ×4 (frozen bag)","Eggs ×15","Skyr / high-protein yogurt ×5 big pots","High-protein puddings / shakes ×5"]},
+  {h:"Carbs & cupboard", items:["Oats 1 kg","Potatoes 2.5 kg","Sweet potatoes 1 kg","Wholemeal wraps ×2 packs","Wholemeal bread","Rice cakes","Peanut butter","Honey","Olive oil (or spray)","Paprika, garlic granules, cumin","Fajita seasoning sachet","Salsa jar","Light mayo","Sweet chilli sauce"]},
+  {h:"Fresh & frozen", items:["Frozen mixed veg 1 kg","Frozen broccoli 1 kg","Frozen green beans","Frozen berries 1 kg","Peppers ×3","Onions ×3","Lettuce + tomatoes","Bananas ×7","Apples ×6","Lemon","Semi-skimmed milk 2 L","Light grated cheese"]}
+];
+
+/* ============================== state ============================== */
+function load(k, fb){ try{ const v = JSON.parse(localStorage.getItem(k)); return v ?? fb; }catch(e){ return fb; } }
+function save(k, v){ localStorage.setItem(k, JSON.stringify(v)); }
+
+let entries = load(LS_E, null);
+if (!Array.isArray(entries) || !entries.length){
+  entries = [{ d: iso(new Date()), w: START_W }];
+  save(LS_E, entries);
+}
+let days = load(LS_D, {});
+let shop = load(LS_S, {});
+let calY, calM, selDate = null;
+
+/* ============================== date helpers ============================== */
+function iso(d){ return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0"); }
+function fromISO(s){ const p = s.split("-"); return new Date(+p[0], +p[1]-1, +p[2]); }
+function addDays(d, n){ const x = new Date(d); x.setDate(x.getDate()+n); return x; }
+function dayDiff(a, b){ return Math.round((fromISO(b) - fromISO(a)) / 86400000); }
+const MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+const MON_S = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+function nice(s){ const d = fromISO(s); return d.getDate() + " " + MON_S[d.getMonth()] + " " + d.getFullYear(); }
+function todayISO(){ return iso(new Date()); }
+
+/* ============================== derived ============================== */
+function sorted(){ return entries.slice().sort((a,b)=> a.d < b.d ? -1 : 1); }
+function first(){ return sorted()[0]; }
+function latest(){ const s = sorted(); return s[s.length-1]; }
+function bf(w){ return Math.max(8, (w - LEAN) / w * 100); }
+function planned(dayN){ return Math.max(GOAL, first().w - RATE * dayN / 7); }
+function calFor(w){ return w > 112.9 ? 2500 : w > 106.9 ? 2400 : w > 101.9 ? 2300 : 2200; }
+function projDays(){ return Math.ceil((first().w - GOAL) / RATE * 7); }
+
+/* ============================== tabs ============================== */
+document.getElementById("nav").addEventListener("click", e=>{
+  const b = e.target.closest("button"); if(!b) return;
+  document.querySelectorAll("#nav button").forEach(x=>x.classList.toggle("active", x===b));
+  document.querySelectorAll("section.tab").forEach(s=>s.classList.toggle("active", s.id === "tab-" + b.dataset.tab));
+});
+
+/* ============================== dashboard ============================== */
+function renderDashboard(){
+  const t = new Date();
+  const dows = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+  document.getElementById("dash-date").textContent = dows[t.getDay()] + ", " + t.getDate() + " " + MONTHS[t.getMonth()] + " " + t.getFullYear();
+
+  const f = first(), l = latest();
+  document.getElementById("hero-weight").innerHTML = l.w.toFixed(1) + " <small>kg</small>";
+  const lost = f.w - l.w;
+  const hd = document.getElementById("hero-delta");
+  hd.textContent = lost > 0.05 ? ("▼ " + lost.toFixed(1) + " kg since " + nice(f.d)) : lost < -0.05 ? ("▲ " + (-lost).toFixed(1) + " kg since start") : "starting point — first weigh-in Friday";
+  hd.className = "delta " + (lost > 0.05 ? "up-good" : lost < -0.05 ? "bad" : "");
+
+  document.getElementById("tile-bf").innerHTML = bf(l.w).toFixed(1) + "<small>%</small>";
+  document.getElementById("tile-left").innerHTML = Math.max(0, l.w - GOAL).toFixed(1) + "<small> kg</small>";
+  const wk = Math.max(1, Math.floor(dayDiff(f.d, todayISO()) / 7) + 1);
+  document.getElementById("tile-week").textContent = wk;
+  document.getElementById("tile-week-sub").textContent = "of ~" + Math.ceil(projDays()/7);
+
+  const rem = l.w - GOAL;
+  const eta = rem <= 0 ? null : addDays(fromISO(l.d), Math.ceil(rem / RATE * 7));
+  document.getElementById("tile-eta").textContent = rem <= 0 ? "DONE 🎉" : MON_S[eta.getMonth()] + " " + eta.getFullYear();
+
+  const kc = calFor(l.w);
+  document.getElementById("target-kcal").textContent = kc.toLocaleString("en-GB");
+  document.getElementById("cal-note").textContent = kc < 2500 ? "· stepped down for your new weight" : "";
+
+  sparkline();
+  renderChecklist();
+  renderWeekStats();
+  renderInsight();
+}
+
+function sparkline(){
+  const svg = document.getElementById("spark");
+  const s = sorted().slice(-12);
+  svg.innerHTML = "";
+  if (s.length < 2){ return; }
+  const ws = s.map(e=>e.w), mn = Math.min(...ws), mx = Math.max(...ws), pad = 5;
+  const X = i => pad + i * (220 - 2*pad) / (s.length - 1);
+  const Y = w => mx === mn ? 22 : pad + (mx - w) / (mx - mn) * (44 - 2*pad);
+  let d = "";
+  s.forEach((e,i)=>{ d += (i ? "L" : "M") + X(i).toFixed(1) + " " + Y(e.w).toFixed(1) + " "; });
+  svg.innerHTML = '<path d="' + d + '" fill="none" stroke="#898781" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>' +
+    '<circle cx="' + X(s.length-1).toFixed(1) + '" cy="' + Y(s[s.length-1].w).toFixed(1) + '" r="4" fill="#3987e5" stroke="#1a1a19" stroke-width="2"/>';
+}
+
+const CHECKS = [
+  { key:"w",  title:"Train / rest logged",  sub:"tap to cycle" },
+  { key:"c",  title:"Creatine 5 g",         sub:"every day, even rest days" },
+  { key:"t",  title:"Diet on track",        sub:"~2,500 kcal · 195 g protein" },
+  { key:"s",  title:"8,000+ steps",         sub:"walk at lunch" }
+];
+function renderChecklist(){
+  const box = document.getElementById("today-checklist");
+  const td = todayISO();
+  const rec = days[td] || {};
+  const dow = new Date().getDay();
+  const sug = SUGGEST[dow];
+  document.getElementById("today-workout-hint").textContent = sug
+    ? "Suggested today: " + WORKOUTS[sug].full
+    : "Rest day — walk, stretch, prep food.";
+  box.innerHTML = "";
+  CHECKS.forEach(c=>{
+    const div = document.createElement("div");
+    const done = c.key === "w" ? !!rec.w : !!rec[c.key];
+    div.className = "check-item" + (done ? " done" : "");
+    const cb = document.createElement("div"); cb.className = "cbox"; cb.textContent = done ? "✓" : "";
+    const t = document.createElement("div"); t.className = "ct";
+    t.textContent = c.key === "w" && rec.w ? (WORKOUTS[rec.w] ? WORKOUTS[rec.w].full + " ✔" : c.title) : c.title;
+    const s = document.createElement("div"); s.className = "cs"; s.textContent = c.sub;
+    div.append(cb, t, s);
+    div.addEventListener("click", ()=>{
+      const r = days[td] || {};
+      if (c.key === "w"){
+        const order = ["", sug || "bt", "csb", "legs", "cardio", "rest"];
+        const uniq = [...new Set(order)];
+        r.w = uniq[(uniq.indexOf(r.w || "") + 1) % uniq.length];
+        if (!r.w) delete r.w;
+      } else {
+        if (r[c.key]) delete r[c.key]; else r[c.key] = 1;
+      }
+      if (Object.keys(r).length) days[td] = r; else delete days[td];
+      save(LS_D, days);
+      renderDashboard(); renderCalendar();
+    });
+    box.appendChild(div);
+  });
+}
+
+function renderWeekStats(){
+  const t = new Date();
+  const monday = addDays(t, -((t.getDay() + 6) % 7));
+  let wo = 0, cr = 0;
+  for (let i = 0; i < 7; i++){
+    const r = days[iso(addDays(monday, i))];
+    if (r && r.w && r.w !== "rest") wo++;
+    if (r && r.c) cr++;
+  }
+  document.getElementById("wk-workouts").textContent = wo + " / 4";
+  document.getElementById("wk-creatine").textContent = cr + " / 7";
+  let streak = 0;
+  let d = new Date();
+  if (!(days[iso(d)] && days[iso(d)].c)) d = addDays(d, -1);
+  while (days[iso(d)] && days[iso(d)].c){ streak++; d = addDays(d, -1); }
+  document.getElementById("wk-streak").textContent = streak + " 🔥";
+}
+
+const INSIGHTS = [
+  "<strong>Prep beats willpower.</strong> The single best predictor of hitting 15% is whether Sunday prep happens. Guard those 50 minutes like a gym session.",
+  "<strong>Creatine tip:</strong> stir it into your morning skyr — attaching it to an existing habit means you'll never miss a day.",
+  "<strong>Weigh-ins:</strong> Friday morning, after the toilet, before food. One number a week is all the chart needs.",
+  "<strong>Hungry tonight?</strong> That's the deficit working. A 300 g skyr is 190 kcal and kills it. Hunger at bedtime = fat loss overnight.",
+  "<strong>The gym keeps muscle, the kitchen loses fat.</strong> You can't out-train 118 kg worth of calories — but you can easily out-eat 4 sessions.",
+  "<strong>Drink your water.</strong> 3–4 L a day: creatine needs it, and thirst reads as hunger half the time.",
+  "<strong>Photos beat memory.</strong> Take a front + side photo today. In 8 weeks the mirror will lie to you — the photos won't."
+];
+function renderInsight(){
+  const idx = Math.floor(Date.now() / 86400000) % INSIGHTS.length;
+  document.getElementById("dash-insight").innerHTML = "💡 " + INSIGHTS[idx];
+}
+
+/* ============================== calendar ============================== */
+function initCal(){
+  const t = new Date(); calY = t.getFullYear(); calM = t.getMonth();
+  const dows = ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+  document.getElementById("cal-dows").innerHTML = dows.map(d=>'<div class="cal-dow">' + d + '</div>').join("");
+  document.getElementById("cal-prev").addEventListener("click", ()=>{ calM--; if(calM<0){calM=11;calY--;} renderCalendar(); });
+  document.getElementById("cal-next").addEventListener("click", ()=>{ calM++; if(calM>11){calM=0;calY++;} renderCalendar(); });
+}
+
+function renderCalendar(){
+  document.getElementById("cal-title").textContent = MONTHS[calM] + " " + calY;
+  const grid = document.getElementById("cal-grid");
+  grid.innerHTML = "";
+  const firstD = new Date(calY, calM, 1);
+  const offset = (firstD.getDay() + 6) % 7;
+  const dim = new Date(calY, calM + 1, 0).getDate();
+  const td = todayISO();
+  for (let i = 0; i < offset; i++){
+    const c = document.createElement("div"); c.className = "cal-cell blank"; grid.appendChild(c);
+  }
+  let mWo = 0, mCr = 0, mDi = 0;
+  for (let day = 1; day <= dim; day++){
+    const dISO = iso(new Date(calY, calM, day));
+    const rec = days[dISO];
+    if (rec){
+      if (rec.w && rec.w !== "rest") mWo++;
+      if (rec.c) mCr++;
+      if (rec.t) mDi++;
+    }
+    const cell = document.createElement("div");
+    cell.className = "cal-cell" + (dISO === td ? " today" : "") + (dISO === selDate ? " selected" : "");
+    const dn = document.createElement("div"); dn.className = "d"; dn.textContent = day;
+    cell.appendChild(dn);
+    if (rec && rec.w && WORKOUTS[rec.w]){
+      const wt = document.createElement("span"); wt.className = "w-tag";
+      wt.style.background = WORKOUTS[rec.w].color;
+      wt.textContent = WORKOUTS[rec.w].label;
+      cell.appendChild(wt);
+    }
+    if (rec && (rec.c || rec.t)){
+      const mk = document.createElement("div"); mk.className = "marks";
+      if (rec.c){ const s = document.createElement("span"); s.style.background = "var(--good)"; mk.appendChild(s); }
+      if (rec.t){ const s = document.createElement("span"); s.style.background = "var(--blue)"; mk.appendChild(s); }
+      cell.appendChild(mk);
+    }
+    cell.addEventListener("click", ()=> openEditor(dISO));
+    grid.appendChild(cell);
+  }
+  document.getElementById("m-workouts").textContent = mWo;
+  document.getElementById("m-creatine").textContent = mCr;
+  document.getElementById("m-diet").textContent = mDi;
+}
+
+let edState = {};
+function openEditor(dISO){
+  selDate = dISO;
+  edState = Object.assign({}, days[dISO] || {});
+  const ed = document.getElementById("day-editor");
+  ed.classList.add("open");
+  const d = fromISO(dISO);
+  const dows = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+  document.getElementById("editor-title").textContent = dows[d.getDay()] + " " + d.getDate() + " " + MONTHS[d.getMonth()];
+  document.getElementById("ed-workout").value = edState.w || "";
+  const sug = SUGGEST[d.getDay()];
+  document.getElementById("ed-suggest").textContent = sug ? "Suggested for " + dows[d.getDay()] + ": " + WORKOUTS[sug].full : "Suggested: rest day";
+  document.getElementById("ed-notes").value = edState.n || "";
+  syncEdBtns();
+  renderCalendar();
+  ed.scrollIntoView({behavior:"smooth", block:"nearest"});
+}
+function syncEdBtns(){
+  [["ed-creatine","c"],["ed-diet","t"],["ed-steps","s"]].forEach(([id,k])=>{
+    const b = document.getElementById(id);
+    const on = !!edState[k];
+    b.style.background = on ? "var(--good)" : "";
+    b.style.borderColor = on ? "var(--good)" : "";
+    b.style.color = on ? "#fff" : "";
+  });
+}
+["ed-creatine","ed-diet","ed-steps"].forEach((id,i)=>{
+  const k = ["c","t","s"][i];
+  document.getElementById(id).addEventListener("click", ()=>{
+    if (edState[k]) delete edState[k]; else edState[k] = 1;
+    syncEdBtns();
+  });
+});
+document.getElementById("ed-save").addEventListener("click", ()=>{
+  if (!selDate) return;
+  edState.w = document.getElementById("ed-workout").value;
+  if (!edState.w) delete edState.w;
+  const n = document.getElementById("ed-notes").value.trim();
+  if (n) edState.n = n; else delete edState.n;
+  if (Object.keys(edState).length) days[selDate] = edState; else delete days[selDate];
+  save(LS_D, days);
+  renderCalendar(); renderDashboard();
+});
+document.getElementById("ed-close").addEventListener("click", ()=>{
+  selDate = null;
+  document.getElementById("day-editor").classList.remove("open");
+  renderCalendar();
+});
+
+/* ============================== progress ============================== */
+document.getElementById("in-date").value = todayISO();
+document.getElementById("in-add").addEventListener("click", ()=>{
+  const d = document.getElementById("in-date").value;
+  const w = parseFloat(document.getElementById("in-weight").value);
+  const waist = parseFloat(document.getElementById("in-waist").value);
+  const msg = document.getElementById("in-msg");
+  if (!d || isNaN(w) || w < 80 || w > 200){ msg.textContent = "Enter a date and a weight between 80 and 200 kg."; return; }
+  entries = entries.filter(e => e.d !== d);
+  const rec = { d, w: Math.round(w*10)/10 };
+  if (!isNaN(waist)) rec.waist = Math.round(waist*2)/2;
+  entries.push(rec);
+  save(LS_E, entries);
+  document.getElementById("in-weight").value = "";
+  document.getElementById("in-waist").value = "";
+  msg.textContent = "Saved ✔";
+  setTimeout(()=>{ msg.textContent = ""; }, 2500);
+  renderAll();
+});
+
+function renderStats(){
+  const f = first(), l = latest();
+  const lost = f.w - l.w;
+  document.getElementById("p-lost").innerHTML = lost.toFixed(1) + "<small> kg</small>";
+  document.getElementById("p-lost-sub").textContent = "from " + f.w.toFixed(1) + " kg on " + nice(f.d);
+  document.getElementById("p-bf").innerHTML = bf(l.w).toFixed(1) + "<small>%</small>";
+
+  const s = sorted();
+  const cutoff = iso(addDays(fromISO(l.d), -28));
+  let base = s[0];
+  for (const e of s){ if (e.d <= cutoff) base = e; }
+  const dd = dayDiff(base.d, l.d);
+  const rateEl = document.getElementById("p-rate");
+  const rateSub = document.getElementById("p-rate-sub");
+  if (dd >= 10 && base !== l){
+    const r = (base.w - l.w) / (dd / 7);
+    rateEl.innerHTML = r.toFixed(2) + "<small> kg/wk</small>";
+    if (r > 1.2){ rateSub.textContent = "a bit fast — eat the full plan"; rateSub.className = "delta bad"; }
+    else if (r < 0.25){ rateSub.textContent = "slow — see plateau protocol"; rateSub.className = "delta bad"; }
+    else { rateSub.textContent = "perfect zone"; rateSub.className = "delta up-good"; }
+  } else {
+    rateEl.textContent = "—";
+    rateSub.textContent = "needs ~2 weeks of data";
+    rateSub.className = "delta";
+  }
+
+  const dayN = dayDiff(f.d, l.d);
+  const plan = planned(dayN);
+  const diff = plan - l.w; // positive = ahead
+  const vp = document.getElementById("p-vsplan");
+  const vps = document.getElementById("p-vsplan-sub");
+  if (Math.abs(diff) < 0.5){ vp.textContent = "on plan ✓"; vp.style.color = "var(--good)"; vps.textContent = "right on the line"; }
+  else if (diff > 0){ vp.textContent = diff.toFixed(1) + " kg ahead"; vp.style.color = "var(--good)"; vps.textContent = "ahead of the projection"; }
+  else { vp.textContent = (-diff).toFixed(1) + " kg behind"; vp.style.color = "var(--serious)"; vps.textContent = "behind — check the guide"; }
+}
+
+function renderTable(){
+  const tb = document.getElementById("p-table");
+  tb.innerHTML = "";
+  const s = sorted();
+  const f = s[0];
+  for (let i = s.length - 1; i >= 0; i--){
+    const e = s[i];
+    const prev = i > 0 ? s[i-1] : null;
+    const tr = document.createElement("tr");
+    const chg = prev ? e.w - prev.w : 0;
+    const plan = planned(dayDiff(f.d, e.d));
+    const vs = plan - e.w;
+    const cells = [
+      nice(e.d),
+      e.w.toFixed(1) + " kg",
+      prev ? ((chg <= 0 ? "▼ " : "▲ ") + Math.abs(chg).toFixed(1)) : "—",
+      bf(e.w).toFixed(1) + "%",
+      (vs >= 0 ? "+" : "−") + Math.abs(vs).toFixed(1) + " kg",
+      e.waist ? e.waist + " cm" : "—"
+    ];
+    cells.forEach((c, ci)=>{
+      const td = document.createElement("td");
+      td.textContent = c;
+      if (ci === 1) td.className = "num";
+      if (ci === 2 && prev) td.style.color = chg <= 0 ? "var(--good)" : "var(--serious)";
+      if (ci === 4) td.style.color = vs >= 0 ? "var(--good)" : "var(--serious)";
+      tr.appendChild(td);
+    });
+    const tdDel = document.createElement("td");
+    const del = document.createElement("button");
+    del.className = "btn sm danger"; del.textContent = "✕";
+    del.title = "Delete this entry";
+    del.addEventListener("click", ()=>{
+      entries = entries.filter(x => x.d !== e.d);
+      if (!entries.length) entries = [{ d: todayISO(), w: START_W }];
+      save(LS_E, entries);
+      renderAll();
+    });
+    tdDel.appendChild(del);
+    tr.appendChild(tdDel);
+    tb.appendChild(tr);
+  }
+}
+
+/* ============================== chart ============================== */
+const VB_W = 920, VB_H = 380, M = {t:18, r:24, b:34, l:46};
+let chartPts = [];
+function renderChart(){
+  const svg = document.getElementById("chart");
+  const s = sorted();
+  const f = s[0];
+  const pd = projDays();
+  const lastDay = Math.max(pd, dayDiff(f.d, s[s.length-1].d), 1);
+  const ws = s.map(e=>e.w);
+  const yMin = Math.min(GOAL - 2, Math.min(...ws) - 2);
+  const yMax = Math.max(f.w + 2, Math.max(...ws) + 2);
+  const IW = VB_W - M.l - M.r, IH = VB_H - M.t - M.b;
+  const X = day => M.l + day / lastDay * IW;
+  const Y = w => M.t + (yMax - w) / (yMax - yMin) * IH;
+
+  let el = "";
+  // y gridlines every 5 kg
+  const yStart = Math.ceil(yMin / 5) * 5;
+  for (let g = yStart; g <= yMax; g += 5){
+    el += '<line x1="' + M.l + '" y1="' + Y(g) + '" x2="' + (VB_W - M.r) + '" y2="' + Y(g) + '" stroke="#2c2c2a" stroke-width="1"/>';
+    el += '<text x="' + (M.l - 8) + '" y="' + (Y(g) + 4) + '" fill="#898781" font-size="12" text-anchor="end" style="font-variant-numeric:tabular-nums">' + g + '</text>';
+  }
+  // x ticks: month starts
+  const fD = fromISO(f.d);
+  let tick = new Date(fD.getFullYear(), fD.getMonth() + 1, 1);
+  el += '<text x="' + X(0) + '" y="' + (VB_H - 10) + '" fill="#898781" font-size="12" text-anchor="middle">' + MON_S[fD.getMonth()] + '</text>';
+  while (true){
+    const dn = Math.round((tick - fD) / 86400000);
+    if (dn > lastDay) break;
+    el += '<line x1="' + X(dn) + '" y1="' + M.t + '" x2="' + X(dn) + '" y2="' + (VB_H - M.b) + '" stroke="#2c2c2a" stroke-width="1"/>';
+    el += '<text x="' + X(dn) + '" y="' + (VB_H - 10) + '" fill="#898781" font-size="12" text-anchor="middle">' + MON_S[tick.getMonth()] + (tick.getMonth() === 0 ? " " + String(tick.getFullYear()).slice(2) : "") + '</text>';
+    tick = new Date(tick.getFullYear(), tick.getMonth() + 1, 1);
+  }
+  // baseline
+  el += '<line x1="' + M.l + '" y1="' + (VB_H - M.b) + '" x2="' + (VB_W - M.r) + '" y2="' + (VB_H - M.b) + '" stroke="#383835" stroke-width="1"/>';
+  // goal line
+  el += '<line x1="' + M.l + '" y1="' + Y(GOAL) + '" x2="' + (VB_W - M.r) + '" y2="' + Y(GOAL) + '" stroke="#898781" stroke-width="1"/>';
+  el += '<text x="' + (VB_W - M.r) + '" y="' + (Y(GOAL) - 6) + '" fill="#898781" font-size="12" text-anchor="end" font-weight="600">Goal 97 kg</text>';
+  // planned path (dashed, aqua)
+  const planEndDay = Math.min(pd, lastDay);
+  el += '<line x1="' + X(0) + '" y1="' + Y(f.w) + '" x2="' + X(planEndDay) + '" y2="' + Y(planned(planEndDay)) + '" stroke="#199e70" stroke-width="2" stroke-dasharray="6 5" stroke-linecap="round" opacity="0.9"/>';
+  // area wash under actual
+  chartPts = s.map(e => ({ day: dayDiff(f.d, e.d), w: e.w, d: e.d }));
+  if (chartPts.length > 1){
+    let ap = "M" + X(chartPts[0].day) + " " + Y(chartPts[0].w) + " ";
+    chartPts.slice(1).forEach(p => { ap += "L" + X(p.day) + " " + Y(p.w) + " "; });
+    ap += "L" + X(chartPts[chartPts.length-1].day) + " " + (VB_H - M.b) + " L" + X(chartPts[0].day) + " " + (VB_H - M.b) + " Z";
+    el += '<path d="' + ap + '" fill="#3987e5" opacity="0.08"/>';
+  }
+  // actual line
+  if (chartPts.length > 1){
+    let lp = "";
+    chartPts.forEach((p,i)=>{ lp += (i ? "L" : "M") + X(p.day) + " " + Y(p.w) + " "; });
+    el += '<path d="' + lp + '" fill="none" stroke="#3987e5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>';
+  }
+  // markers with surface ring
+  chartPts.forEach(p=>{
+    el += '<circle cx="' + X(p.day) + '" cy="' + Y(p.w) + '" r="4.5" fill="#3987e5" stroke="#1a1a19" stroke-width="2"/>';
+  });
+  // end label on last point
+  const lastP = chartPts[chartPts.length-1];
+  el += '<text x="' + (X(lastP.day) + 9) + '" y="' + (Y(lastP.w) + 4) + '" fill="#c3c2b7" font-size="12.5" font-weight="700">' + lastP.w.toFixed(1) + '</text>';
+  // crosshair (hidden initially)
+  el += '<line id="xhair" x1="0" y1="' + M.t + '" x2="0" y2="' + (VB_H - M.b) + '" stroke="#c3c2b7" stroke-width="1" opacity="0" pointer-events="none"/>';
+
+  svg.innerHTML = el;
+  svg._X = X; svg._Y = Y; svg._lastDay = lastDay;
+}
+
+(function chartHover(){
+  const svg = document.getElementById("chart");
+  const wrap = document.getElementById("chart-wrap");
+  const tt = document.getElementById("chart-tt");
+  function hide(){ tt.style.display = "none"; const x = document.getElementById("xhair"); if (x) x.setAttribute("opacity", 0); }
+  svg.addEventListener("pointerleave", hide);
+  svg.addEventListener("pointermove", ev=>{
+    if (!chartPts.length) return;
+    const r = svg.getBoundingClientRect();
+    const vx = (ev.clientX - r.left) * VB_W / r.width;
+    const day = (vx - M.l) / (VB_W - M.l - M.r) * svg._lastDay;
+    let best = chartPts[0];
+    for (const p of chartPts){ if (Math.abs(p.day - day) < Math.abs(best.day - day)) best = p; }
+    const x = document.getElementById("xhair");
+    const px = svg._X(best.day);
+    x.setAttribute("x1", px); x.setAttribute("x2", px); x.setAttribute("opacity", 0.5);
+
+    const plan = planned(best.day);
+    tt.innerHTML = "";
+    const dt = document.createElement("div"); dt.className = "tt-date"; dt.textContent = nice(best.d);
+    tt.appendChild(dt);
+    const mk = (color, val, name)=>{
+      const row = document.createElement("div"); row.className = "tt-row";
+      const k = document.createElement("span"); k.className = "k"; k.style.background = color;
+      const v = document.createElement("span"); v.className = "v"; v.textContent = val;
+      const n = document.createElement("span"); n.className = "n"; n.textContent = name;
+      row.append(k, v, n); tt.appendChild(row);
+    };
+    mk("#3987e5", best.w.toFixed(1) + " kg", "weight");
+    mk("#199e70", plan.toFixed(1) + " kg", "plan");
+    const diff = plan - best.w;
+    const st = document.createElement("div"); st.className = "tt-date"; st.style.marginTop = "3px";
+    st.textContent = Math.abs(diff) < 0.05 ? "dead on plan" : (Math.abs(diff).toFixed(1) + " kg " + (diff > 0 ? "ahead of plan" : "behind plan"));
+    tt.appendChild(st);
+
+    tt.style.display = "block";
+    const wr = wrap.getBoundingClientRect();
+    let left = (px * r.width / VB_W) + 14;
+    if (left + tt.offsetWidth > wr.width - 6) left = (px * r.width / VB_W) - tt.offsetWidth - 14;
+    tt.style.left = Math.max(4, left) + "px";
+    tt.style.top = (svg._Y(best.w) * r.height / VB_H - 20) + "px";
+  });
+})();
+
+/* ============================== export / import / reset ============================== */
+document.getElementById("btn-export").addEventListener("click", ()=>{
+  const blob = new Blob([JSON.stringify({ entries, days, exported: todayISO() }, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "daniel-nev-plan-backup-" + todayISO() + ".json";
+  a.click();
+  URL.revokeObjectURL(a.href);
+});
+document.getElementById("btn-import").addEventListener("click", ()=> document.getElementById("import-file").click());
+document.getElementById("import-file").addEventListener("change", ev=>{
+  const file = ev.target.files[0]; if (!file) return;
+  const rd = new FileReader();
+  rd.onload = ()=>{
+    try{
+      const data = JSON.parse(rd.result);
+      if (!Array.isArray(data.entries)) throw new Error("bad file");
+      entries = data.entries.filter(e => e && e.d && typeof e.w === "number");
+      if (!entries.length) entries = [{ d: todayISO(), w: START_W }];
+      days = (data.days && typeof data.days === "object") ? data.days : {};
+      save(LS_E, entries); save(LS_D, days);
+      renderAll();
+      alert("Backup imported ✔");
+    }catch(e){ alert("That file doesn't look like a backup from this site."); }
+  };
+  rd.readAsText(file);
+  ev.target.value = "";
+});
+document.getElementById("btn-reset").addEventListener("click", ()=>{
+  if (!confirm("Delete ALL weigh-ins and calendar history? This cannot be undone.")) return;
+  entries = [{ d: todayISO(), w: START_W }];
+  days = {};
+  save(LS_E, entries); save(LS_D, days);
+  renderAll();
+});
+
+/* ============================== shopping list ============================== */
+function renderShop(){
+  const box = document.getElementById("shop-list");
+  box.innerHTML = "";
+  SHOP.forEach(group=>{
+    const card = document.createElement("div"); card.className = "card";
+    const h = document.createElement("h3"); h.textContent = group.h;
+    card.appendChild(h);
+    group.items.forEach(item=>{
+      const row = document.createElement("div");
+      const done = !!shop[item];
+      row.className = "shop-item" + (done ? " done" : "");
+      const cb = document.createElement("div"); cb.className = "cbox"; cb.textContent = done ? "✓" : "";
+      const t = document.createElement("span"); t.textContent = item;
+      row.append(cb, t);
+      row.addEventListener("click", ()=>{
+        if (shop[item]) delete shop[item]; else shop[item] = 1;
+        save(LS_S, shop);
+        renderShop();
+      });
+      card.appendChild(row);
+    });
+    box.appendChild(card);
+  });
+}
+document.getElementById("shop-reset").addEventListener("click", ()=>{
+  shop = {}; save(LS_S, shop); renderShop();
+});
+
+/* ============================== boot ============================== */
+function renderAll(){
+  renderDashboard();
+  renderCalendar();
+  renderStats();
+  renderTable();
+  renderChart();
+}
+initCal();
+renderShop();
+renderAll();
+</script>
+</body>
+</html>
